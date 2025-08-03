@@ -1,0 +1,57 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/DMux8Way.hdl
+/**
+ * 8-way demultiplexor:
+ * [a, b, c, d, e, f, g, h] = [in, 0,  0,  0,  0,  0,  0,  0] if sel = 000
+ *                            [0, in,  0,  0,  0,  0,  0,  0] if sel = 001
+ *                            [0,  0, in,  0,  0,  0,  0,  0] if sel = 010
+ *                            [0,  0,  0, in,  0,  0,  0,  0] if sel = 011
+ *                            [0,  0,  0,  0, in,  0,  0,  0] if sel = 100
+ *                            [0,  0,  0,  0,  0, in,  0,  0] if sel = 101
+ *                            [0,  0,  0,  0,  0,  0, in,  0] if sel = 110
+ *                            [0,  0,  0,  0,  0,  0,  0, in] if sel = 111
+ */
+CHIP DMux8Way {
+    IN in, sel[3];
+    OUT a, b, c, d, e, f, g, h;
+
+    PARTS:
+    Not(in=sel[0] , out=Notsel0 );
+    Not(in=sel[1] , out=Notsel1 );
+    Not(in=sel[2] , out=Notsel2 );
+
+    And(a=in , b=Notsel0 , out=part1A );
+    And(a=part1A , b=Notsel1 , out=part2A );
+    And(a=part2A , b=Notsel2 , out=a );
+
+    And(a=in , b=sel[0] , out=part1B );
+    And(a=part1B , b=Notsel1 , out=part2B );
+    And(a=part2B , b=Notsel2 , out=b );
+
+    And(a=in , b=Notsel0 , out=part1C );
+    And(a=part1C , b=sel[1] , out=part2C );
+    And(a=part2C , b=Notsel2 , out=c );
+
+    And(a=in , b=sel[0] , out=part1D );
+    And(a=part1D , b=sel[1] , out=part2D );
+    And(a=part2D , b=Notsel2 , out=d );
+
+    And(a=in , b=Notsel0 , out=part1E );
+    And(a=part1E , b=Notsel1 , out=part2E );
+    And(a=part2E , b=sel[2] , out=e );
+
+    And(a=in , b=sel[0] , out=part1F );
+    And(a=part1F , b=Notsel1 , out=part2F );
+    And(a=part2F , b=sel[2] , out=f );
+
+    And(a=in , b=Notsel0 , out=part1G );
+    And(a=part1G , b=sel[1] , out=part2G );
+    And(a=part2G , b=sel[2] , out=g );
+
+    And(a=in , b=sel[0] , out=part1H );
+    And(a=part1H , b=sel[1] , out=part2H );
+    And(a=part2H , b=sel[2] , out=h );
+    
+}
